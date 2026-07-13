@@ -21,7 +21,7 @@
 1. Clone โปรเจกต์ไปที่ `htdocs`:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/kage_ecommerce.git
+git clone https://github.com/pammatan/kage_ecommerce.git
 cd kage_ecommerce
 ```
 
@@ -59,18 +59,6 @@ kage_ecommerce/
 ├── includes/           # PHP helpers, security, DB
 ├── index.php           # หน้าแรก
 └── ...
-```
-
-## อัปโหลดขึ้น GitHub
-
-```bash
-cd C:\xampp\htdocs\kage_ecommerce
-git init
-git add .
-git commit -m "Initial commit: Kage Beauty e-commerce"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/kage_ecommerce.git
-git push -u origin main
 ```
 
 ## License
