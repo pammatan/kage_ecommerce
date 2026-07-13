@@ -1,0 +1,36 @@
+# Runtime / local config
+config/active_profile.json
+
+# Environment & secrets
+.env
+.env.*
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & temp
+*.log
+tmp/
+temp/
+cache/
+
+# Uploaded files (keep folder structure)
+assets/images/products/*
+!assets/images/products/.gitkeep
+
+# Payment slips
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# XAMPP / local only
+.htpasswd
