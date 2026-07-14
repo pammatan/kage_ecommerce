@@ -88,7 +88,7 @@ require_once __DIR__ . '/includes/header.php';
                                             $imageFile = $item['image'] ?? '';
                                             if ($imageFile && $imageFile !== 'placeholder.jpg' && file_exists($img_dir . $imageFile)):
                                             ?>
-                                                <img src="/kage_ecommerce/assets/images/products/<?= rawurlencode($imageFile) ?>" alt="<?= htmlspecialchars($item['name']) ?>">
+                                                <img src="<?= url('assets/images/products/' . rawurlencode($imageFile)) ?>" alt="<?= htmlspecialchars($item['name']) ?>">
                                             <?php else: ?>
                                                 <span class="cart-thumb-placeholder">💄</span>
                                             <?php endif; ?>

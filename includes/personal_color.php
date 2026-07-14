@@ -115,7 +115,7 @@ function getInStockProducts(mysqli $conn): array
     while ($row = $result->fetch_assoc()) {
         $imagePath = __DIR__ . '/../assets/images/products/' . ($row['image'] ?? '');
         $row['image_url'] = (isset($row['image']) && file_exists($imagePath))
-            ? '/kage_ecommerce/assets/images/products/' . rawurlencode($row['image'])
+            ? url('assets/images/products/' . rawurlencode($row['image']))
             : null;
         $products[] = $row;
     }

@@ -20,30 +20,31 @@ $customer_name = $_SESSION['customer_name'] ?? '';
     <meta name="theme-color" content="#c9a87c">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Kage Beauty">
-    <link rel="manifest" href="/kage_ecommerce/manifest.json">
-    <link rel="icon" href="/kage_ecommerce/assets/icons/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="<?= url('manifest.php') ?>">
+    <link rel="icon" href="<?= url('assets/icons/icon.svg') ?>" type="image/svg+xml">
     <title><?= isset($page_title) ? htmlspecialchars($page_title) . ' | ' : '' ?>Kage Beauty</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
+    <script>window.APP_BASE = <?= json_encode(APP_BASE) ?>;</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="/kage_ecommerce/index.php" class="logo">
+            <a href="<?= url('index.php') ?>" class="logo">
                 <span class="logo-text">KAGE</span>
                 <span class="logo-sub">Beauty</span>
             </a>
             <nav class="main-nav">
-                <a href="/kage_ecommerce/index.php" class="<?= $current_page === 'index.php' ? 'active' : '' ?>">หน้าแรก</a>
-                <a href="/kage_ecommerce/products.php" class="<?= $current_page === 'products.php' ? 'active' : '' ?>">สินค้า</a>
-                <a href="/kage_ecommerce/shade_finder.php" class="<?= $current_page === 'shade_finder.php' ? 'active' : '' ?>">Personal Color</a>
+                <a href="<?= url('index.php') ?>" class="<?= $current_page === 'index.php' ? 'active' : '' ?>">หน้าแรก</a>
+                <a href="<?= url('products.php') ?>" class="<?= $current_page === 'products.php' ? 'active' : '' ?>">สินค้า</a>
+                <a href="<?= url('shade_finder.php') ?>" class="<?= $current_page === 'shade_finder.php' ? 'active' : '' ?>">Personal Color</a>
                 <?php if ($customer_logged_in): ?>
-                    <a href="/kage_ecommerce/account.php" class="<?= $current_page === 'account.php' ? 'active' : '' ?>">สวัสดี, <?= htmlspecialchars(explode(' ', $customer_name)[0]) ?></a>
+                    <a href="<?= url('account.php') ?>" class="<?= $current_page === 'account.php' ? 'active' : '' ?>">สวัสดี, <?= htmlspecialchars(explode(' ', $customer_name)[0]) ?></a>
                 <?php else: ?>
-                    <a href="/kage_ecommerce/login.php" class="<?= in_array($current_page, ['login.php', 'register.php']) ? 'active' : '' ?>">เข้าสู่ระบบ</a>
+                    <a href="<?= url('login.php') ?>" class="<?= in_array($current_page, ['login.php', 'register.php']) ? 'active' : '' ?>">เข้าสู่ระบบ</a>
                 <?php endif; ?>
-                <a href="/kage_ecommerce/cart.php" class="cart-link <?= $current_page === 'cart.php' ? 'active' : '' ?>">
+                <a href="<?= url('cart.php') ?>" class="cart-link <?= $current_page === 'cart.php' ? 'active' : '' ?>">
                     ตะกร้า
                     <?php if ($cart_count > 0): ?>
                         <span class="cart-badge"><?= $cart_count ?></span>

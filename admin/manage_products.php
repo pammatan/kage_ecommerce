@@ -53,7 +53,7 @@ function productImageUrl(?string $filename): ?string
 
     $path = __DIR__ . '/../assets/images/products/' . $filename;
     if (file_exists($path)) {
-        return '/kage_ecommerce/assets/images/products/' . rawurlencode($filename);
+        return url('assets/images/products/' . rawurlencode($filename));
     }
 
     return null;
@@ -171,7 +171,7 @@ if (isset($_GET['saved'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>จัดการสินค้า | Kage Admin</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body class="admin-body">

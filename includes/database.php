@@ -14,9 +14,36 @@ class DatabaseManager
                 throw new RuntimeException('ไม่พบไฟล์ config/database_profiles.php');
             }
             self::$config = require $path;
+            self::applyHostingProfile();
         }
 
         return self::$config;
+    }
+
+    private static function applyHostingProfile(): void
+    {
+        $hostingFile = __DIR__ . '/../config/hosting.php';
+        if (!file_exists($hostingFile)) {
+            return;
+        }
+
+        $hosting = require $hostingFile;
+        if (empty($hosting['db_host']) || empty($hosting['db_name'])) {
+            return;
+        }
+
+        self::$config['profiles']['hosting'] = [
+            'label' => 'Hosting (Production)',
+            'description' => 'ฐานข้อมูลบน Hosting ฟรี',
+            'host' => $hosting['db_host'],
+            'port' => (int) ($hosting['db_port'] ?? 3306),
+            'user' => $hosting['db_user'] ?? '',
+            'pass' => $hosting['db_pass'] ?? '',
+            'name' => $hosting['db_name'],
+        ];
+
+        array_unshift(self::$config['fallback_order'], 'hosting');
+        self::$config['fallback_order'] = array_values(array_unique(self::$config['fallback_order']));
     }
 
     public static function getProfiles(): array
@@ -248,15 +275,18 @@ class DatabaseManager
 
     private static function showConnectionError(array $errors): void
     {
+        require_once __DIR__ . '/app_config.php';
+
         $isAdmin = !empty($_SESSION['admin_logged_in']);
-        $settingsUrl = '/kage_ecommerce/admin/settings.php';
+        $settingsUrl = url('admin/settings.php');
+        $setupUrl = url('setup.php');
 
         http_response_code(503);
 
         echo '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8">';
         echo '<meta name="viewport" content="width=device-width,initial-scale=1">';
         echo '<title>ไม่สามารถเชื่อมต่อฐานข้อมูล | Kage Beauty</title>';
-        echo '<link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">';
+        echo '<link rel="stylesheet" href="' . htmlspecialchars(url('assets/css/style.css')) . '">';
         echo '</head><body class="login-page"><div class="login-wrapper" style="min-height:100vh;align-items:center;">';
         echo '<div class="login-box" style="max-width:520px;margin:40px auto;">';
         echo '<h1 style="font-family:var(--font-heading);margin-bottom:12px;">ไม่สามารถเชื่อมต่อฐานข้อมูล</h1>';
@@ -268,12 +298,13 @@ class DatabaseManager
                 echo '<li>' . htmlspecialchars($err) . '</li>';
             }
             echo '</ul>';
-            echo '<a href="' . $settingsUrl . '" class="btn btn-primary">ตั้งค่าการเชื่อมต่อ</a> ';
+            echo '<a href="' . $setupUrl . '" class="btn btn-primary">ติดตั้ง Hosting</a> ';
         } else {
             echo '<p style="font-size:0.9rem;color:var(--color-muted);">กรุณาติดต่อผู้ดูแลระบบ หรือลองเปลี่ยนเครือข่าย WiFi</p>';
+            echo '<a href="' . $setupUrl . '" class="btn btn-outline" style="margin-top:12px;">ตั้งค่า Hosting</a> ';
         }
 
-        echo '<a href="/kage_ecommerce/index.php" class="btn btn-outline" style="margin-left:8px;">กลับหน้าแรก</a>';
+        echo '<a href="' . htmlspecialchars(url('index.php')) . '" class="btn btn-outline" style="margin-left:8px;">กลับหน้าแรก</a>';
         echo '</div></div></body></html>';
         exit;
     }

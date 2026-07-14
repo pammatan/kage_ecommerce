@@ -28,7 +28,7 @@ foreach (['image', 'image2'] as $field) {
     }
     if (file_exists($img_dir . $product[$field])) {
         $images[] = [
-            'url' => '/kage_ecommerce/assets/images/products/' . rawurlencode($product[$field]),
+            'url' => url('assets/images/products/' . rawurlencode($product[$field])),
             'alt' => $product['name'],
             'label' => $field === 'image' ? 'รูป 1' : 'รูป 2',
         ];
@@ -134,7 +134,7 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <?php if (count($images) > 1): ?>
-<script src="/kage_ecommerce/assets/js/product_gallery.js"></script>
+<script src="<?= url('assets/js/product_gallery.js') ?>"></script>
 <?php endif; ?>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

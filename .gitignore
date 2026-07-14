@@ -1,6 +1,7 @@
 # Runtime / local config
 config/active_profile.json
 config/tunnel_url.txt
+config/hosting.php
 
 # Environment & secrets
 .env

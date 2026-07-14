@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const BASE = '/kage_ecommerce';
+    const BASE = window.APP_BASE !== undefined ? window.APP_BASE : '/kage_ecommerce';
     const CART_KEY = 'kage_offline_cart';
     let isSyncing = false;
 
@@ -189,7 +189,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-            navigator.serviceWorker.register(BASE + '/sw.js', { scope: BASE + '/' }).catch(function () {});
+            navigator.serviceWorker.register((BASE || '') + '/sw.php', { scope: (BASE || '') + '/' }).catch(function () {});
         });
     }
 

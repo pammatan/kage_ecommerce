@@ -147,6 +147,6 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<script src="/kage_ecommerce/assets/js/shade_finder.js"></script>
+<script src="<?= url('assets/js/shade_finder.js') ?>"></script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

@@ -22,7 +22,7 @@ function getCurrentCustomer(mysqli $conn): ?array
 function requireCustomerLogin(): void
 {
     if (!isCustomerLoggedIn()) {
-        header('Location: /kage_ecommerce/login.php');
+        header('Location: ' . url('login.php'));
         exit;
     }
 }

@@ -3,7 +3,7 @@ require_once __DIR__ . '/includes/db_connect.php';
 require_once __DIR__ . '/includes/customer_auth.php';
 
 if (isCustomerLoggedIn()) {
-    header('Location: /kage_ecommerce/account.php');
+    header('Location: ' . url('account.php'));
     exit;
 }
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param('sssss', $form['name'], $form['email'], $form['phone'], $hash, $form['address']);
 
             if ($stmt->execute()) {
-                header('Location: /kage_ecommerce/login.php?registered=1&email=' . urlencode($form['email']));
+                header('Location: ' . url('login.php') . '?registered=1&email=' . urlencode($form['email']));
                 exit;
             }
 
@@ -61,7 +61,7 @@ $page_title = 'สมัครสมาชิก';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($page_title) ?> | Kage Beauty</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -127,7 +127,7 @@ $page_title = 'สมัครสมาชิก';
 
                 <div class="login-footer">
                     <p>มีบัญชีอยู่แล้ว? <a href="login.php">เข้าสู่ระบบ</a></p>
-                    <a href="/kage_ecommerce/index.php">← กลับไปหน้าร้าน</a>
+                    <a href="<?= url('index.php') ?>">← กลับไปหน้าร้าน</a>
                 </div>
             </div>
         </main>

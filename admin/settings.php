@@ -70,7 +70,7 @@ if (isset($_GET['scan'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ตั้งค่าระบบ | Kage Admin</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -86,7 +86,7 @@ if (isset($_GET['scan'])) {
                 <a href="manage_products.php">สินค้า</a>
                 <a href="manage_orders.php">คำสั่งซื้อ</a>
                 <a href="settings.php" class="active">ตั้งค่าระบบ</a>
-                <a href="/kage_ecommerce/index.php" target="_blank">ดูหน้าร้าน</a>
+                <a href="<?= url('index.php') ?>" target="_blank">ดูหน้าร้าน</a>
                 <a href="logout.php" class="admin-nav-logout">ออกจากระบบ</a>
             </nav>
         </div>

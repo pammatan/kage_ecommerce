@@ -46,7 +46,7 @@ require_once __DIR__ . '/includes/header.php';
                         <a href="product_detail.php?id=<?= $product['id'] ?>">
                             <div class="product-card-image">
                                 <?php if (file_exists(__DIR__ . '/assets/images/products/' . $product['image'])): ?>
-                                    <img src="/kage_ecommerce/assets/images/products/<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>">
+                                    <img src="<?= url('assets/images/products/' . htmlspecialchars($product['image'])) ?>" alt="<?= htmlspecialchars($product['name']) ?>">
                                 <?php else: ?>
                                     <span class="placeholder">💄</span>
                                 <?php endif; ?>

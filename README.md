@@ -20,8 +20,10 @@
 | **GitHub (โค้ด)** | https://github.com/pammatan/kage_ecommerce | ถาวร |
 | **เว็บบนคอม** | http://localhost/kage_ecommerce/ | ต้องเปิด XAMPP |
 | **Tunnel มือถือ** | `https://xxxx.trycloudflare.com/kage_ecommerce/` | **ไม่ถาวร** — เปลี่ยนทุกครั้งที่เปิดใหม่ |
+| **Hosting ฟรี** | `https://yourname.infinityfreeapp.com/` | **ถาวร** — ดูคู่มือใน [DEPLOY.md](DEPLOY.md) |
 
-> ลิงก์ Tunnel ฟรีใช้ทดสอบได้ แต่**ไม่ถาวร** คนอื่นเข้าได้ก็ต่อเมื่อคอมคุณเปิด XAMPP + Tunnel อยู่เท่านั้น
+> ลิงก์ Tunnel ฟรีใช้ทดสอบได้ แต่**ไม่ถาวร**  
+> ต้องการลิงก์ถาวร → Deploy ตาม **[DEPLOY.md](DEPLOY.md)** (InfinityFree ฟรี)
 
 ## ความต้องการของระบบ
 

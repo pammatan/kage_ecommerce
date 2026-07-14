@@ -57,7 +57,7 @@ if (isset($_GET['view'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>จัดการคำสั่งซื้อ | Kage Admin</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body class="admin-body">
@@ -99,7 +99,7 @@ if (isset($_GET['view'])) {
                         <p><strong>Payment Ref:</strong> <?= htmlspecialchars($view_order['payment_ref']) ?></p>
                     <?php endif; ?>
                     <?php if (!empty($view_order['payment_slip'])): ?>
-                        <p><strong>สลิป:</strong> <a href="/kage_ecommerce/assets/payment_slips/<?= rawurlencode($view_order['payment_slip']) ?>" target="_blank">ดูสลิป</a></p>
+                        <p><strong>สลิป:</strong> <a href="<?= url('assets/payment_slips/' . rawurlencode($view_order['payment_slip'])) ?>" target="_blank">ดูสลิป</a></p>
                     <?php endif; ?>
 
                     <table class="admin-table" style="margin: 16px 0;">

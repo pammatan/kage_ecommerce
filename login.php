@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/customer_auth.php';
 require_once __DIR__ . '/includes/security.php';
 
 if (isCustomerLoggedIn()) {
-    header('Location: /kage_ecommerce/account.php');
+    header('Location: ' . url('account.php'));
     exit;
 }
 
@@ -35,9 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['customer_id'] = $customer['id'];
             $_SESSION['customer_name'] = $customer['name'];
 
-            $redirect = $_GET['redirect'] ?? '/kage_ecommerce/account.php';
-            if (!str_starts_with($redirect, '/kage_ecommerce/')) {
-                $redirect = '/kage_ecommerce/account.php';
+            $redirect = $_GET['redirect'] ?? url('account.php');
+            if (!str_starts_with($redirect, APP_BASE . '/') && $redirect !== url('account.php')) {
+                $redirect = url('account.php');
             }
             header('Location: ' . $redirect);
             exit;
@@ -56,7 +56,7 @@ $page_title = 'เข้าสู่ระบบ';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($page_title) ?> | Kage Beauty</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -126,7 +126,7 @@ $page_title = 'เข้าสู่ระบบ';
 
                 <div class="login-footer">
                     <p>ยังไม่มีบัญชี? <a href="register.php">สมัครสมาชิก</a></p>
-                    <a href="/kage_ecommerce/index.php">← กลับไปหน้าร้าน</a>
+                    <a href="<?= url('index.php') ?>">← กลับไปหน้าร้าน</a>
                 </div>
             </div>
         </main>

@@ -33,7 +33,7 @@ $current_page = 'dashboard';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Kage Admin</title>
-    <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -49,7 +49,7 @@ $current_page = 'dashboard';
                 <a href="manage_products.php">สินค้า</a>
                 <a href="manage_orders.php">คำสั่งซื้อ</a>
                 <a href="settings.php">ตั้งค่าระบบ</a>
-                <a href="/kage_ecommerce/index.php" target="_blank">ดูหน้าร้าน</a>
+                <a href="<?= url('index.php') ?>" target="_blank">ดูหน้าร้าน</a>
                 <a href="logout.php" class="admin-nav-logout">ออกจากระบบ</a>
             </nav>
         </div>
@@ -168,7 +168,7 @@ $current_page = 'dashboard';
                                     <small>อัปเดตสถานะการจัดส่ง</small>
                                 </div>
                             </a>
-                            <a href="/kage_ecommerce/products.php" target="_blank" class="quick-link">
+                            <a href="<?= url('products.php') ?>" target="_blank" class="quick-link">
                                 <span class="quick-link-icon">🌐</span>
                                 <div>
                                     <strong>หน้าร้านค้า</strong>

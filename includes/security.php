@@ -103,7 +103,7 @@ function sanitizeInput(string $value): string
 function requireAdminLogin(): void
 {
     if (empty($_SESSION['admin_logged_in'])) {
-        header('Location: /kage_ecommerce/admin/login.php');
+        header('Location: ' . url('admin/login.php'));
         exit;
     }
 }
