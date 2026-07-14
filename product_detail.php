@@ -114,7 +114,11 @@ require_once __DIR__ . '/includes/header.php';
                 </p>
 
                 <?php if ($product['stock'] > 0): ?>
-                    <form method="POST">
+                    <form method="POST" class="add-to-cart-form"
+                          data-product-id="<?= (int) $product['id'] ?>"
+                          data-product-name="<?= htmlspecialchars($product['name'], ENT_QUOTES) ?>"
+                          data-product-price="<?= (float) $product['price'] ?>"
+                          data-product-image="<?= htmlspecialchars($product['image'] ?? '', ENT_QUOTES) ?>">
                         <div class="quantity-control">
                             <label for="quantity">จำนวน:</label>
                             <input type="number" id="quantity" name="quantity" value="1" min="1" max="<?= $product['stock'] ?>">

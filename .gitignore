@@ -1,5 +1,6 @@
 # Runtime / local config
 config/active_profile.json
+config/tunnel_url.txt
 
 # Environment & secrets
 .env
@@ -31,6 +32,8 @@ assets/images/products/*
 # Payment slips
 assets/uploads/*
 !assets/uploads/.gitkeep
+assets/payment_slips/*
+!assets/payment_slips/.gitkeep
 
 # XAMPP / local only
 .htpasswd

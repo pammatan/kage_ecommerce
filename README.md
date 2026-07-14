@@ -10,6 +10,18 @@
 - Admin Dashboard: จัดการสินค้า, คำสั่งซื้อ, ตั้งค่าระบบ
 - รองรับการเชื่อมต่อฐานข้อมูลหลายโปรไฟล์ (WiFi / เครือข่ายต่างกัน)
 - ความปลอดภัย: CSRF, Rate limit login, Session hardening
+- โหมด Offline + PWA (Cache หน้าเว็บ, ตะกร้าซิงก์อัตโนมัติ)
+- เปิดให้คนอื่นเข้าผ่าน Tunnel ชั่วคราว (`start-public-access.bat`)
+
+## ลิงก์สำคัญ
+
+| ประเภท | URL | ถาวร? |
+|--------|-----|-------|
+| **GitHub (โค้ด)** | https://github.com/pammatan/kage_ecommerce | ถาวร |
+| **เว็บบนคอม** | http://localhost/kage_ecommerce/ | ต้องเปิด XAMPP |
+| **Tunnel มือถือ** | `https://xxxx.trycloudflare.com/kage_ecommerce/` | **ไม่ถาวร** — เปลี่ยนทุกครั้งที่เปิดใหม่ |
+
+> ลิงก์ Tunnel ฟรีใช้ทดสอบได้ แต่**ไม่ถาวร** คนอื่นเข้าได้ก็ต่อเมื่อคอมคุณเปิด XAMPP + Tunnel อยู่เท่านั้น
 
 ## ความต้องการของระบบ
 
@@ -38,6 +50,11 @@ cd kage_ecommerce
 5. เปิดเว็บไซต์:
    - หน้าร้าน: `http://localhost/kage_ecommerce/`
    - Admin: `http://localhost/kage_ecommerce/admin/login.php`
+
+6. (ทางเลือก) เปิดให้มือถือ/เน็ตอื่นเข้าได้ชั่วคราว:
+   - ดับเบิลคลิก `start-public-access.bat`
+   - คัดลอกลิงก์ `https://xxxx.trycloudflare.com/kage_ecommerce/` ที่แสดง
+   - ปิดหน้าต่าง = ลิงก์หยุดทำงาน
 
 ## บัญชีเริ่มต้น (Admin)
 

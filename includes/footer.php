@@ -23,5 +23,6 @@
             </div>
         </div>
     </footer>
+    <script src="/kage_ecommerce/assets/js/offline.js" defer></script>
 </body>
 </html>

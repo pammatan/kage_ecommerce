@@ -1,0 +1,20 @@
+{
+  "name": "Kage Beauty",
+  "short_name": "Kage",
+  "description": "ร้านเครื่องสำอาง Kage Beauty — ใช้งาน Offline ได้",
+  "start_url": "/kage_ecommerce/index.php",
+  "scope": "/kage_ecommerce/",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#c9a87c",
+  "orientation": "portrait-primary",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/kage_ecommerce/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

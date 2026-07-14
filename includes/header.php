@@ -17,6 +17,11 @@ $customer_name = $_SESSION['customer_name'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c9a87c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kage Beauty">
+    <link rel="manifest" href="/kage_ecommerce/manifest.json">
+    <link rel="icon" href="/kage_ecommerce/assets/icons/icon.svg" type="image/svg+xml">
     <title><?= isset($page_title) ? htmlspecialchars($page_title) . ' | ' : '' ?>Kage Beauty</title>
     <link rel="stylesheet" href="/kage_ecommerce/assets/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
