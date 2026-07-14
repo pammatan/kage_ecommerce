@@ -17,10 +17,10 @@
 
 | ประเภท | URL | ถาวร? |
 |--------|-----|-------|
+| **GitHub Pages** | https://pammatan.github.io/kage_ecommerce/ | **ถาวร** (หน้าแนะนำ) |
 | **GitHub (โค้ด)** | https://github.com/pammatan/kage_ecommerce | ถาวร |
+| **เว็บจริง (PHP)** | https://kagebeauty.infinityfreeapp.com/ | **ถาวร** — ดู [DEPLOY.md](DEPLOY.md) |
 | **เว็บบนคอม** | http://localhost/kage_ecommerce/ | ต้องเปิด XAMPP |
-| **Tunnel มือถือ** | `https://xxxx.trycloudflare.com/kage_ecommerce/` | **ไม่ถาวร** — เปลี่ยนทุกครั้งที่เปิดใหม่ |
-| **Hosting ฟรี** | `https://yourname.infinityfreeapp.com/` | **ถาวร** — ดูคู่มือใน [DEPLOY.md](DEPLOY.md) |
 
 > ลิงก์ Tunnel ฟรีใช้ทดสอบได้ แต่**ไม่ถาวร**  
 > ต้องการลิงก์ถาวร → Deploy ตาม **[DEPLOY.md](DEPLOY.md)** (InfinityFree ฟรี)

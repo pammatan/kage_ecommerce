@@ -38,3 +38,6 @@ assets/payment_slips/*
 
 # XAMPP / local only
 .htpasswd
+kage_deploy.zip
+kage_deploy_clean.zip
+kage_test_only.zip

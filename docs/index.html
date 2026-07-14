@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kage Beauty | E-Commerce</title>
+    <meta name="description" content="เว็บไซต์ร้านค้าเครื่องสำอาง Kage Beauty — PHP MySQL E-Commerce">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c9a87c;
+            --dark: #2c2c2c;
+            --bg: #faf8f5;
+            --muted: #777;
+            --white: #fff;
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+        .hero {
+            background: linear-gradient(135deg, #2c2c2c 0%, #4a4035 50%, #c9a87c 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px 100px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            letter-spacing: 6px;
+            margin-bottom: 8px;
+        }
+        .hero .sub {
+            color: var(--primary);
+            letter-spacing: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero p { max-width: 600px; margin: 0 auto 32px; opacity: 0.9; }
+        .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-primary { background: var(--primary); color: var(--dark); }
+        .btn-primary:hover { background: #b8956a; }
+        .btn-outline { border: 2px solid var(--white); color: var(--white); }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 60px 20px; }
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 1.8rem;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .card h3 { font-family: 'Playfair Display', serif; margin-bottom: 8px; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+        .links-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .links-table th, .links-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .links-table th { background: var(--dark); color: var(--white); }
+        .links-table a { color: var(--primary); font-weight: 500; }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-ok { background: #e8f5e9; color: #2e7d32; }
+        .badge-info { background: #fff3e0; color: #e65100; }
+        .notice {
+            background: #fff8e1;
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin-top: 32px;
+            font-size: 0.9rem;
+        }
+        footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <p class="sub">Beauty</p>
+        <h1>KAGE</h1>
+        <p>เว็บไซต์ร้านค้าเครื่องสำอาง E-Commerce พัฒนาด้วย PHP + MySQL พร้อมระบบ Admin, Offline Mode และความปลอดภัย</p>
+        <div class="btn-group">
+            <a href="https://kagebeauty.infinityfreeapp.com/" class="btn btn-primary" target="_blank">เปิดเว็บไซต์จริง</a>
+            <a href="https://github.com/pammatan/kage_ecommerce" class="btn btn-outline" target="_blank">ดูโค้ดบน GitHub</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>ฟีเจอร์หลัก</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>หน้าร้านค้า</h3>
+                    <p>สินค้า, ตะกร้า, Checkout, ชำระเงิน, Personal Color Shade Finder</p>
+                </div>
+                <div class="card">
+                    <h3>ระบบ Admin</h3>
+                    <p>จัดการสินค้า, คำสั่งซื้อ, Dashboard, ตั้งค่าระบบ</p>
+                </div>
+                <div class="card">
+                    <h3>Offline + PWA</h3>
+                    <p>Cache หน้าเว็บ, ตะกร้า Offline ซิงก์อัตโนมัติเมื่อกลับออนไลน์</p>
+                </div>
+                <div class="card">
+                    <h3>ความปลอดภัย</h3>
+                    <p>CSRF, Rate limit, Session hardening, bcrypt password</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <h2>ลิงก์ทั้งหมด</h2>
+            <table class="links-table">
+                <thead>
+                    <tr><th>ประเภท</th><th>ลิงก์</th><th>สถานะ</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GitHub Pages (หน้านี้)</td>
+                        <td><a href="https://pammatan.github.io/kage_ecommerce/">pammatan.github.io/kage_ecommerce</a></td>
+                        <td><span class="badge badge-ok">ถาวร</span></td>
+                    </tr>
+                    <tr>
+                        <td>GitHub Repo (โค้ด)</td>
+                        <td><a href="https://github.com/pammatan/kage_ecommerce">github.com/pammatan/kage_ecommerce</a></td>
+                        <td><span class="badge badge-ok">ถาวร</span></td>
+                    </tr>
+                    <tr>
+                        <td>เว็บไซต์จริง (PHP)</td>
+                        <td><a href="https://kagebeauty.infinityfreeapp.com/">kagebeauty.infinityfreeapp.com</a></td>
+                        <td><span class="badge badge-info">Hosting</span></td>
+                    </tr>
+                    <tr>
+                        <td>Admin Panel</td>
+                        <td><a href="https://kagebeauty.infinityfreeapp.com/admin/login.php">admin/login.php</a></td>
+                        <td><span class="badge badge-info">Hosting</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="notice">
+                <strong>หมายเหตุ:</strong> GitHub Pages แสดงหน้านี้ (Static) เท่านั้น — เว็บ PHP + MySQL ต้องรันบน XAMPP หรือ Hosting ฟรี
+                ดูคู่มือติดตั้งใน <a href="https://github.com/pammatan/kage_ecommerce/blob/main/DEPLOY.md">DEPLOY.md</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Kage Beauty E-Commerce | <a href="https://github.com/pammatan/kage_ecommerce">GitHub</a></p>
+    </footer>
+</body>
+</html>
